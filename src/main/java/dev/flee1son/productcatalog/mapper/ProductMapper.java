@@ -5,7 +5,7 @@ import dev.flee1son.productcatalog.product.service.Product;
 import org.springframework.stereotype.Component;
 
 @Component
-public class EntityMapper {
+public class ProductMapper {
 
     public Product toDomain(ProductEntity productEntity){
         return new Product(

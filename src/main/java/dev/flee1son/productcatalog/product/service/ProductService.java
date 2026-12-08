@@ -1,6 +1,6 @@
 package dev.flee1son.productcatalog.product.service;
 
-import dev.flee1son.productcatalog.mapper.EntityMapper;
+import dev.flee1son.productcatalog.mapper.ProductMapper;
 import dev.flee1son.productcatalog.product.repository.ProductEntity;
 import dev.flee1son.productcatalog.product.repository.ProductRepository;
 import jakarta.persistence.EntityExistsException;
@@ -13,12 +13,12 @@ import java.util.List;
 
 @Service
 public class ProductService {
-    private final EntityMapper entityMapper;
+    private final ProductMapper productMapper;
 
     private final ProductRepository productRepository;
 
-    public ProductService(EntityMapper entityMapper, ProductRepository productRepository) {
-        this.entityMapper = entityMapper;
+    public ProductService(ProductMapper productMapper, ProductRepository productRepository) {
+        this.productMapper = productMapper;
         this.productRepository = productRepository;
     }
 
@@ -61,20 +61,20 @@ public class ProductService {
                         () -> new EntityNotFoundException("No found product by id: %s".formatted(id))
                 );
 
-        return entityMapper.toDomain(foundProduct);
+        return productMapper.toDomain(foundProduct);
     }
 
     public List<Product> searchAllProduct(){
         return productRepository.findAll()
                 .stream()
-                .map(entityMapper::toDomain)
+                .map(productMapper::toDomain)
                 .toList();
     }
 
     public List<Product> searchProductsByCategory(String category){
         return productRepository.findByCategory(category.toLowerCase())
                 .stream()
-                .map(entityMapper::toDomain)
+                .map(productMapper::toDomain)
                 .toList();
     }
 
@@ -89,7 +89,7 @@ public class ProductService {
         updatedProduct.setPrice(newPrice);
         productRepository.save(updatedProduct);
 
-        return entityMapper.toDomain(updatedProduct);
+        return productMapper.toDomain(updatedProduct);
     }
 
     public List<Product> searchProductsByCatalogExpensiveThanAverage(String category){
@@ -107,7 +107,7 @@ public class ProductService {
 
         List<ProductEntity> resultList = productRepository.findByCategoryAndPriceGreaterThan(category, avgPrice);
 
-        return resultList.stream().map(entityMapper::toDomain).toList();
+        return resultList.stream().map(productMapper::toDomain).toList();
     }
 
 

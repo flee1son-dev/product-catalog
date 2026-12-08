@@ -1,9 +1,11 @@
 package dev.flee1son.productcatalog.product.repository;
 
+import dev.flee1son.productcatalog.order.repository.OrderItemEntity;
 import jakarta.persistence.*;
 
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
+import java.util.List;
 
 @Entity
 @Table(name = "products")
@@ -14,6 +16,9 @@ public class ProductEntity {
 
     @Column(name = "product_name", nullable = false)
     private String name;
+
+    @OneToMany(mappedBy = "product")
+    private List<OrderItemEntity> orderItems;
 
     @Column(name = "sku", nullable = false, unique = true)
     private String sku;
@@ -97,5 +102,13 @@ public class ProductEntity {
 
     public void setCreatedAt(LocalDateTime createdAt) {
         this.createdAt = createdAt;
+    }
+
+    public List<OrderItemEntity> getOrderItems() {
+        return orderItems;
+    }
+
+    public void setOrderItems(List<OrderItemEntity> orderItems) {
+        this.orderItems = orderItems;
     }
 }
