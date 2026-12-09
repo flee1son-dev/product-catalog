@@ -1,5 +1,7 @@
 package dev.flee1son.productcatalog.user.repository;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
+import com.fasterxml.jackson.annotation.JsonManagedReference;
 import dev.flee1son.productcatalog.order.repository.OrderEntity;
 import jakarta.persistence.*;
 
@@ -17,6 +19,7 @@ public class UserEntity {
     private Integer age;
 
     @OneToMany(mappedBy = "user")
+    @JsonIgnore
     private List<OrderEntity> orders;
 
     public UserEntity() {

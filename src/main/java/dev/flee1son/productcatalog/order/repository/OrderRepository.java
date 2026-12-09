@@ -3,6 +3,7 @@ package dev.flee1son.productcatalog.order.repository;
 import dev.flee1son.productcatalog.product.service.Product;
 import dev.flee1son.productcatalog.user.repository.UserEntity;
 import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Modifying;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
@@ -10,6 +11,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.util.Collection;
 import java.util.List;
 
@@ -19,10 +21,12 @@ public interface OrderRepository extends JpaRepository<OrderEntity, Long> {
     @Query("""
     SELECT o FROM OrderEntity o
         WHERE o.orderDate >= :offDate
+            AND o.user.id = :userId
             AND o.status IN :statuses
     """)
-    List<OrderItemEntity> findRecentOrders(
-            @Param("offDate") LocalDate cutOffDate,
+    List<OrderEntity> findRecentOrders(
+            @Param("offDate") LocalDateTime cutOffDate,
+            @Param("userId") Long user,
             @Param("statuses") Collection<OrderStatus> statuses
     );
 
@@ -34,14 +38,17 @@ public interface OrderRepository extends JpaRepository<OrderEntity, Long> {
     }
 
     @Query(value = """
-    SELECT p.id AS product_id, p.name AS product_name, SUM(oi.quantity) AS total_quantity
-    FROM order_items oi
-    JOIN products p ON p.id = oi.product_id
-    JOIN orders o ON o.id = oi.order_id
-    WHERE o.status IN ('CREATED', 'ARCHIVED')
-    GROUP BY p.id, p.name
-    ORDER BY total_quantity DESC 
-    LIMIT 5
+        SELECT
+            p.id AS "productId",
+            p.product_name AS "productName",
+            SUM(oi.quantity) AS "totalQuantity"
+        FROM order_items oi
+        JOIN products p ON p.id = oi.product_id
+        JOIN orders o ON o.id = oi.order_id
+        WHERE o.status IN ('CREATED', 'ARCHIVED')
+        GROUP BY p.id, p.product_name
+        ORDER BY SUM(oi.quantity) DESC, p.id ASC
+        LIMIT 5
     """, nativeQuery = true)
     List<TopProduct> findTop5ByQuantity();
 
@@ -52,11 +59,13 @@ public interface OrderRepository extends JpaRepository<OrderEntity, Long> {
         BigDecimal getAmount();
     }
     @Query("""
-    SELECT p.category, SUM(oi.unitPrice * oi.quantity)
+    SELECT 
+        p.category AS category, 
+        SUM(oi.unitPrice * oi.quantity) AS amount
     FROM OrderEntity o
     JOIN o.items oi
     JOIN oi.product p
-    where o.status IN :statuses
+    WHERE o.status IN :statuses
     GROUP BY p.category
     ORDER BY p.category
     """)
@@ -67,7 +76,7 @@ public interface OrderRepository extends JpaRepository<OrderEntity, Long> {
     @Query("""
     SELECT DISTINCT o.user
     FROM OrderEntity o 
-    JOIN OrderItemEntity oi
+    JOIN o.items oi
     JOIN oi.product p
     WHERE p.category = :category
     """)
@@ -75,6 +84,7 @@ public interface OrderRepository extends JpaRepository<OrderEntity, Long> {
 
     // 5
     @Transactional
+    @Modifying
     @Query("""
     UPDATE OrderEntity o
     SET o.status = :status
@@ -84,7 +94,7 @@ public interface OrderRepository extends JpaRepository<OrderEntity, Long> {
     void orderArchivingAtAfterMonth(
             @Param("statuses") Collection<OrderStatus> statuses,
             @Param("status") OrderStatus status,
-            @Param("offDate") LocalDate cutOffDate
+            @Param("offDate") LocalDateTime cutOffDate
             );
 
     // 6
@@ -111,7 +121,7 @@ public interface OrderRepository extends JpaRepository<OrderEntity, Long> {
 
     // 7
     @Query("""
-    SELECT p
+    SELECT DISTINCT p
     FROM OrderEntity o
     JOIN o.items oi
     JOIN oi.product p

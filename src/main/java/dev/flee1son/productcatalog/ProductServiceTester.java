@@ -14,7 +14,7 @@ import java.util.List;
 
 
 @RestController
-@RequestMapping("/demo")
+@RequestMapping("/demo/products")
 @Profile("demo")
 public class ProductServiceTester{
     private static  final Logger log = LoggerFactory.getLogger(ProductServiceTester.class);
