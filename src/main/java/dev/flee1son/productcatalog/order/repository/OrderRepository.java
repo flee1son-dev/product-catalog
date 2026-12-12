@@ -30,6 +30,8 @@ public interface OrderRepository extends JpaRepository<OrderEntity, Long> {
             @Param("statuses") Collection<OrderStatus> statuses
     );
 
+    List<OrderEntity> id(Long id);
+
     // 2
     interface TopProduct{
         Long getProductId();

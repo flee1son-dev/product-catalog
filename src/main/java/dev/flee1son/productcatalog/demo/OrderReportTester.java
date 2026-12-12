@@ -1,4 +1,4 @@
-package dev.flee1son.productcatalog;
+package dev.flee1son.productcatalog.demo;
 
 
 import dev.flee1son.productcatalog.order.repository.OrderEntity;
@@ -16,7 +16,7 @@ import java.util.List;
 import java.util.Map;
 
 @RestController
-@RequestMapping("/demo/orders")
+@RequestMapping("/demo/orders/report")
 @Profile("demo")
 public class OrderReportTester {
     private final Logger log = LoggerFactory.getLogger(OrderReportTester.class);

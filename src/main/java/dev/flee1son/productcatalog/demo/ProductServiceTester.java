@@ -1,8 +1,7 @@
-package dev.flee1son.productcatalog;
+package dev.flee1son.productcatalog.demo;
 
 import dev.flee1son.productcatalog.product.service.Product;
 import dev.flee1son.productcatalog.product.service.ProductService;
-import jakarta.annotation.PostConstruct;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.context.annotation.Profile;

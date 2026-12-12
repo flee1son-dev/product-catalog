@@ -6,6 +6,7 @@ import dev.flee1son.productcatalog.product.repository.ProductRepository;
 import jakarta.persistence.EntityExistsException;
 import jakarta.persistence.EntityNotFoundException;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.math.BigDecimal;
 import java.math.MathContext;
@@ -22,6 +23,7 @@ public class ProductService {
         this.productRepository = productRepository;
     }
 
+    @Transactional
     public Product createProduct(Product productToCreate){
         if(productRepository.existsBySku(productToCreate.sku())){
             throw new EntityExistsException("Entity by this sku already exists: sku=%s".formatted(productToCreate.sku()));
@@ -78,6 +80,7 @@ public class ProductService {
                 .toList();
     }
 
+    @Transactional
     public Product updateProductPrice(Long id, BigDecimal newPrice){
         if(newPrice == null || newPrice.signum() < 0){
             throw new IllegalArgumentException("Price cannot be a negative");
