@@ -1,5 +1,6 @@
 package dev.flee1son.productcatalog.order.repository;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import dev.flee1son.productcatalog.product.repository.ProductEntity;
 import jakarta.persistence.*;
 
@@ -14,6 +15,7 @@ public class OrderItemEntity {
 
     @ManyToOne
     @JoinColumn(name = "order_id", referencedColumnName = "id", nullable = false)
+    @JsonIgnore
     private OrderEntity order;
 
     @ManyToOne
@@ -29,10 +31,12 @@ public class OrderItemEntity {
     public OrderItemEntity() {
     }
 
-    public OrderItemEntity(Long id, OrderEntity order, ProductEntity product) {
+    public OrderItemEntity(Long id, OrderEntity order, ProductEntity product, Integer quantity, BigDecimal unitPrice) {
         this.id = id;
         this.order = order;
         this.product = product;
+        this.quantity = quantity;
+        this.unitPrice = unitPrice;
     }
 
     public void setId(Long id) {

@@ -1,5 +1,6 @@
 package dev.flee1son.productcatalog.web;
 
+import dev.flee1son.productcatalog.web.exceptions.InsufficientStockException;
 import jakarta.persistence.EntityExistsException;
 import jakarta.persistence.EntityNotFoundException;
 import org.slf4j.Logger;
@@ -37,8 +38,11 @@ public class GlobalExceptionHandler {
                 .body(errorDto);
     }
 
-    @ExceptionHandler(IllegalArgumentException.class)
-    public ResponseEntity<ServerErrorDto> handleIllegalArgumentException(IllegalArgumentException e){
+    @ExceptionHandler({
+            IllegalArgumentException.class,
+            IllegalStateException.class,
+    })
+    public ResponseEntity<ServerErrorDto> handleIllegalArgumentException(Exception e){
         log.error("Validation exception: IllegalArgumentException");
 
         var errorDto = new ServerErrorDto(
@@ -83,8 +87,11 @@ public class GlobalExceptionHandler {
                 .body(errorDto);
     }
 
-    @ExceptionHandler(EntityExistsException.class)
-    public ResponseEntity<ServerErrorDto> handleExistsException(EntityExistsException e){
+    @ExceptionHandler({
+            EntityExistsException.class,
+            InsufficientStockException.class
+    })
+    public ResponseEntity<ServerErrorDto> handleExistsException(Exception e){
         log.error("Got exists exception");
         var errorDto =  new ServerErrorDto(
                 "An entity with this SKU already exists",
