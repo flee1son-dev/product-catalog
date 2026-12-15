@@ -10,9 +10,9 @@ public record OrderItemDto(
 
         Long id,
 
-        OrderEntity order,
+        Long orderId,
 
-        ProductEntity product,
+        Long productId,
 
         Integer quantity,
 

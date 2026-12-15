@@ -85,7 +85,12 @@ public class OrderService {
                 () -> new EntityNotFoundException("Order not found by id=%s".formatted(id))
         );
         if(!OrderStatus.CREATED.equals(order.getStatus())){
-            throw new IllegalStateException("Only a CREATED-status order can be cancelled.");
+            if(order.getStatus().equals(OrderStatus.ARCHIVED)) {
+                throw new IllegalStateException("Only a CREATED-status order can be cancelled.");
+            }
+            if(order.getStatus().equals(OrderStatus.CANCELLED)){
+                throw new EntityNotFoundException("Order not found by id=%s".formatted(id));
+            }
         }
 
         for(OrderItemEntity item : order.getItems()){

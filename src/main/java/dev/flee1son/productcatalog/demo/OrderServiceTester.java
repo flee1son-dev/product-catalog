@@ -35,11 +35,12 @@ public class OrderServiceTester {
     }
 
     @PutMapping("/{id}")
-    public void cancelOrder(
+    public ResponseEntity<Void> cancelOrder(
             @PathVariable("id") Long id
     ){
         log.info("Get request for cancel order: id={}",id);
         orderService.cancelOrder(id);
+        return ResponseEntity.status(HttpStatus.NO_CONTENT).build();
     }
 
     @PostMapping("/placement")

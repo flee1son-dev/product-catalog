@@ -46,15 +46,7 @@ public class ProductService {
 
         var savedEntity = productRepository.save(productToSave);
 
-        return new Product(
-                savedEntity.getId(),
-                savedEntity.getName().toLowerCase(),
-                savedEntity.getSku(),
-                savedEntity.getCategory().toLowerCase(),
-                savedEntity.getPrice(),
-                savedEntity.getStockQuantity(),
-                savedEntity.getCreatedAt()
-        );
+        return productMapper.toDomain(savedEntity);
     }
 
     public Product findById(Long id){
