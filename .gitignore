@@ -5,6 +5,7 @@ target/
 !**/src/test/**/target/
 application-local.properties
 application-demo.properties
+application-test.properties
 
 ### STS ###
 .apt_generated
