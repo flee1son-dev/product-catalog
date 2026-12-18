@@ -29,6 +29,9 @@ public record Product(
 
         @NotNull
         @PastOrPresent
-        LocalDateTime createdAt
+        LocalDateTime createdAt,
+
+        @Null
+        Boolean archived
 ) {
 }

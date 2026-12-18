@@ -34,15 +34,13 @@ public class ProductService {
         if(productToCreate.stockQuantity() < 0){
             throw new IllegalStateException("Stock quantity cannot be a negative");
         }
-        var productToSave = new ProductEntity(
-                null,
-                productToCreate.name().toLowerCase(),
-                productToCreate.sku(),
-                productToCreate.category().toLowerCase(),
-                productToCreate.price(),
-                productToCreate.stockQuantity(),
-                productToCreate.createdAt()
-        );
+        var productToSave = new ProductEntity();
+        productToSave.setName(productToCreate.name().toLowerCase());
+        productToSave.setSku(productToCreate.sku());
+        productToSave.setCategory(productToCreate.category().toLowerCase());
+        productToSave.setPrice(productToCreate.price());
+        productToSave.setStockQuantity(productToCreate.stockQuantity());
+        productToSave.setCreatedAt( productToCreate.createdAt());
 
         var savedEntity = productRepository.save(productToSave);
 
