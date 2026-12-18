@@ -15,7 +15,8 @@ public class ProductMapper {
                 productEntity.getCategory(),
                 productEntity.getPrice(),
                 productEntity.getStockQuantity(),
-                productEntity.getCreatedAt()
+                productEntity.getCreatedAt(),
+                productEntity.isArchived()
         );
     }
 
@@ -27,7 +28,8 @@ public class ProductMapper {
                 product.category(),
                 product.price(),
                 product.stockQuantity(),
-                product.createdAt()
+                product.createdAt(),
+                product.archived()
         );
     }
 }

@@ -31,7 +31,8 @@ public class ProductServiceTester{
             "Kitchen",
             new BigDecimal("100"),
             132,
-            LocalDateTime.now()
+            LocalDateTime.now(),
+            null
     );
     Product testProduct2 = new Product(
             null,
@@ -40,7 +41,9 @@ public class ProductServiceTester{
             "Kitchen",
             new BigDecimal("200"),
             132,
-            LocalDateTime.now()
+            LocalDateTime.now(),
+            null
+
     );
     Product testProduct3 = new Product(
             null,
@@ -49,7 +52,8 @@ public class ProductServiceTester{
             "Food",
             new BigDecimal("600"),
             132,
-            LocalDateTime.now()
+            LocalDateTime.now(),
+            null
     );
 
     @PostMapping("/create1")

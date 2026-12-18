@@ -1,0 +1,7 @@
+databaseChangeLog:
+  - include:
+      file: 001_create_shop.sql
+      relativeToChangelogFile: true
+  - include:
+      file: 002_add_product_archived.sql
+      relativeToChangelogFile: true

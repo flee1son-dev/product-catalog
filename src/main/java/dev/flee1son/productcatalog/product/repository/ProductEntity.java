@@ -2,6 +2,7 @@ package dev.flee1son.productcatalog.product.repository;
 
 import dev.flee1son.productcatalog.order.repository.OrderItemEntity;
 import jakarta.persistence.*;
+import org.hibernate.annotations.ColumnDefault;
 
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
@@ -35,10 +36,12 @@ public class ProductEntity {
     @Column(name = "created_at", nullable = false)
     private LocalDateTime createdAt;
 
-    public ProductEntity() {
-    }
+    @Column(name = "archived", nullable = false)
+    private Boolean archived = false;
 
-    public ProductEntity(Long id, String name, String sku, String category, BigDecimal price, Integer stockQuantity, LocalDateTime createdAt) {
+    public ProductEntity() {}
+
+    public ProductEntity(Long id, String name, String sku, String category, BigDecimal price, Integer stockQuantity, LocalDateTime createdAt, Boolean archived) {
         this.id = id;
         this.name = name;
         this.sku = sku;
@@ -46,6 +49,7 @@ public class ProductEntity {
         this.price = price;
         this.stockQuantity = stockQuantity;
         this.createdAt = createdAt;
+        this.archived = archived;
     }
 
     public Long getId() {
@@ -110,5 +114,13 @@ public class ProductEntity {
 
     public void setOrderItems(List<OrderItemEntity> orderItems) {
         this.orderItems = orderItems;
+    }
+
+    public boolean isArchived() {
+        return archived;
+    }
+
+    public void setArchived(boolean archived) {
+        this.archived = archived;
     }
 }

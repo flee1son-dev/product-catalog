@@ -61,7 +61,8 @@ class OrderServiceTesterTest extends AbstractTest {
                 "some-category",
                 new BigDecimal("100"),
                 10,
-                LocalDateTime.now()
+                LocalDateTime.now(),
+                null
         ));
 
         var order = new OrderRequestDto(
@@ -102,7 +103,8 @@ class OrderServiceTesterTest extends AbstractTest {
                 "some-category",
                 new BigDecimal("100"),
                 1,
-                LocalDateTime.now()
+                LocalDateTime.now(),
+                null
         ));
 
         var order = new OrderRequestDto(
@@ -135,7 +137,8 @@ class OrderServiceTesterTest extends AbstractTest {
                 "some-category",
                 new BigDecimal("100"),
                 10,
-                LocalDateTime.now()
+                LocalDateTime.now(),
+                null
         ));
 
         var order = orderService.placeOrder(new OrderRequestDto(
@@ -170,7 +173,8 @@ class OrderServiceTesterTest extends AbstractTest {
                 "some-category",
                 new BigDecimal("100"),
                 10,
-                LocalDateTime.now()
+                LocalDateTime.now(),
+                null
         ));
         Product product2 = productService.createProduct(new Product(
                 null,
@@ -179,7 +183,8 @@ class OrderServiceTesterTest extends AbstractTest {
                 "some-category",
                 new BigDecimal("100"),
                 1,
-                LocalDateTime.now()
+                LocalDateTime.now(),
+                null
         ));
 
         OrderRequestDto order1 = new OrderRequestDto(
