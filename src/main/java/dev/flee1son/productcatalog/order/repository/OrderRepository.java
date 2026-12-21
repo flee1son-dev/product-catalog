@@ -1,5 +1,9 @@
 package dev.flee1son.productcatalog.order.repository;
 
+import dev.flee1son.productcatalog.order.repository.projection.CategoryAmount;
+import dev.flee1son.productcatalog.order.repository.projection.MonthlyAvgCheck;
+import dev.flee1son.productcatalog.order.repository.projection.TopProduct;
+import dev.flee1son.productcatalog.product.repository.ProductEntity;
 import dev.flee1son.productcatalog.product.service.Product;
 import dev.flee1son.productcatalog.user.repository.UserEntity;
 import org.springframework.data.jpa.repository.JpaRepository;
@@ -33,12 +37,6 @@ public interface OrderRepository extends JpaRepository<OrderEntity, Long> {
     List<OrderEntity> id(Long id);
 
     // 2
-    interface TopProduct{
-        Long getProductId();
-        String getProductName();
-        Long getTotalQuantity();
-    }
-
     @Query(value = """
         SELECT
             p.id AS "productId",
@@ -56,10 +54,6 @@ public interface OrderRepository extends JpaRepository<OrderEntity, Long> {
 
 
     // 3
-    interface CategoryAmount {
-        String getCategory();
-        BigDecimal getAmount();
-    }
     @Query("""
     SELECT 
         p.category AS category, 
@@ -100,10 +94,6 @@ public interface OrderRepository extends JpaRepository<OrderEntity, Long> {
             );
 
     // 6
-    interface MothlyAvgCheck{
-        String getMonth();
-        BigDecimal getAvgCheck();
-    }
     @Query(value = """
     SELECT to_char(o.order_date, 'YYYY-MM') AS month,
            round(avg(oi_sum.total), 2) as avg_check
@@ -118,7 +108,7 @@ public interface OrderRepository extends JpaRepository<OrderEntity, Long> {
     GROUP BY to_char(o.order_date, 'YYYY-MM')
     ORDER BY month
     """, nativeQuery = true)
-    List<MothlyAvgCheck> findCheckAvgByMonths();
+    List<MonthlyAvgCheck> findCheckAvgByMonths();
 
 
     // 7
@@ -129,5 +119,5 @@ public interface OrderRepository extends JpaRepository<OrderEntity, Long> {
     JOIN oi.product p
     WHERE p.stockQuantity < :quantity
     """)
-    List<Product> findProductWhenQuantityLessThan(@Param("quantity") Integer quantity);
+    List<ProductEntity> findProductWhenQuantityLessThan(@Param("quantity") Integer quantity);
 }
