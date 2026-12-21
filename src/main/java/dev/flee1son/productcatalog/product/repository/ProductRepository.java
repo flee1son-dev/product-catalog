@@ -9,12 +9,12 @@ import java.util.List;
 
 public interface ProductRepository extends JpaRepository<ProductEntity, Long> {
     List<ProductEntity> findByCategory(String category);
-    List<ProductEntity> findByPriceGreaterThan(BigDecimal priceIsGreaterThan);
+//    List<ProductEntity> findByPriceGreaterThan(BigDecimal priceIsGreaterThan);
 
     List<ProductEntity> findByCategoryAndPriceGreaterThan(String category, BigDecimal price);
-    List<ProductEntity> findByNameIgnoreCase(String name);
+//    List<ProductEntity> findByNameIgnoreCase(String name);
     boolean existsBySku(String sku);
-    List<ProductEntity> findByCreatedAtAfter(LocalDateTime date);
-    @Transactional
-    long deleteByCategory(String category);
+//    List<ProductEntity> findByCreatedAtAfter(LocalDateTime date);
+//    @Transactional
+//    long deleteByCategory(String category);
 }
