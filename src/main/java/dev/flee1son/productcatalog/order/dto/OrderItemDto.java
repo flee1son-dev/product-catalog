@@ -1,8 +1,5 @@
 package dev.flee1son.productcatalog.order.dto;
 
-import dev.flee1son.productcatalog.order.repository.OrderEntity;
-import dev.flee1son.productcatalog.product.repository.ProductEntity;
-import jakarta.persistence.*;
 import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotNull;
 
