@@ -1,10 +1,8 @@
 package dev.flee1son.productcatalog.mapper;
 
-import dev.flee1son.productcatalog.user.dto.UserDto;
+import dev.flee1son.productcatalog.user.dto.UserResponseDto;
 import dev.flee1son.productcatalog.user.repository.UserEntity;
 import dev.flee1son.productcatalog.user.service.User;
-import jakarta.persistence.EntityNotFoundException;
-import org.springframework.boot.webmvc.autoconfigure.WebMvcProperties;
 import org.springframework.stereotype.Component;
 
 @Component
@@ -20,10 +18,13 @@ public class UserMapper {
         return new UserEntity(
                 user.id(),
                 user.name(),
+                user.username(),
+                user.password(),
                 user.age(),
                 user.orders().stream()
                         .map(orderMapper::toEntity)
-                        .toList()
+                        .toList(),
+                user.role()
         );
     }
 
@@ -31,32 +32,26 @@ public class UserMapper {
         return new User(
                 userEntity.getId(),
                 userEntity.getName(),
+                userEntity.getUsername(),
+                userEntity.getPassword(),
                 userEntity.getAge(),
                 userEntity.getOrders().stream()
                         .map(orderMapper::toDomain)
-                        .toList()
+                        .toList(),
+                userEntity.getRole()
         );
     }
 
-    public UserDto toDto(User user){
-        return new UserDto(
+    public UserResponseDto toDto(User user){
+        return new UserResponseDto(
                 user.id(),
                 user.name(),
+                user.username(),
                 user.age(),
                 user.orders().stream()
                         .map(orderMapper::toDto)
-                        .toList()
-        );
-    }
-
-    public User toDomain(UserDto userDto){
-        return new User(
-                userDto.id(),
-                userDto.name(),
-                userDto.age(),
-                userDto.orders().stream()
-                        .map(orderMapper::toDomain)
-                        .toList()
+                        .toList(),
+                user.role()
         );
     }
 }

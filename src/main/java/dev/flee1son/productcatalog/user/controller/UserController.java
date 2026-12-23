@@ -1,15 +1,15 @@
 package dev.flee1son.productcatalog.user.controller;
 
 import dev.flee1son.productcatalog.mapper.UserMapper;
-import dev.flee1son.productcatalog.user.dto.UserDto;
-import dev.flee1son.productcatalog.user.dto.UserRequestDto;
-import dev.flee1son.productcatalog.user.repository.UserRepository;
+import dev.flee1son.productcatalog.user.dto.UserResponseDto;
+import dev.flee1son.productcatalog.user.dto.UserCreateRequestDto;
 import dev.flee1son.productcatalog.user.service.UserService;
 import jakarta.validation.Valid;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -27,8 +27,8 @@ public class UserController {
     }
 
     @PostMapping
-    public ResponseEntity<UserDto> createUser(
-            @Valid @RequestBody UserRequestDto request
+    public ResponseEntity<UserResponseDto> registerUser(
+            @Valid @RequestBody UserCreateRequestDto request
             ){
         log.info("Get request for create user: request={}", request);
 
@@ -38,7 +38,7 @@ public class UserController {
     }
 
     @GetMapping
-    public ResponseEntity<List<UserDto>> getAllUsers(){
+    public ResponseEntity<List<UserResponseDto>> getAllUsers(){
         log.info("Get request for get all users");
 
         return ResponseEntity.status(HttpStatus.OK).body(
@@ -49,7 +49,8 @@ public class UserController {
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<UserDto> getUserById(
+    @PreAuthorize("hasAuthority('ADMIN')")
+    public ResponseEntity<UserResponseDto> getUserById(
             @PathVariable("id") Long id
     ){
         log.info("Get request for get user by id: id={}", id);
@@ -61,6 +62,7 @@ public class UserController {
 
 
     @DeleteMapping("/{id}")
+    @PreAuthorize("hasAnyAuthority('ADMIN', 'USER')")
     public ResponseEntity<Void> deleteUser(
             @PathVariable("id") Long id
     ){

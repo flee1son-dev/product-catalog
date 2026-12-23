@@ -9,6 +9,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -26,6 +27,7 @@ public class OrderController {
     }
 
     @PostMapping
+    @PreAuthorize("hasAnyAuthority('ADMIN', 'USER')")
     public ResponseEntity<OrderDto> placeOrder(
             @Valid @RequestBody OrderRequestDto request
             ){
@@ -37,6 +39,8 @@ public class OrderController {
     }
 
     @PatchMapping("/{id}")
+    @PreAuthorize("hasAnyAuthority('ADMIN', 'USER')")
+
     public ResponseEntity<Void> cancelOrder(
             @PathVariable("id") Long id
     ){
@@ -47,6 +51,7 @@ public class OrderController {
     }
 
     @PostMapping("/placement")
+    @PreAuthorize("hasAnyAuthority('ADMIN', 'USER')")
     public ResponseEntity<List<OrderDto>> placeOrders(
             @Valid @RequestBody List<OrderRequestDto> requests
     ){

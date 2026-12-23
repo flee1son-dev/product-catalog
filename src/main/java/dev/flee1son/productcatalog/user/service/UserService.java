@@ -1,10 +1,12 @@
 package dev.flee1son.productcatalog.user.service;
 
 import dev.flee1son.productcatalog.mapper.UserMapper;
-import dev.flee1son.productcatalog.user.dto.UserRequestDto;
+import dev.flee1son.productcatalog.user.dto.UserCreateRequestDto;
 import dev.flee1son.productcatalog.user.repository.UserEntity;
 import dev.flee1son.productcatalog.user.repository.UserRepository;
+import dev.flee1son.productcatalog.user.repository.UserRoles;
 import jakarta.persistence.EntityNotFoundException;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
@@ -15,19 +17,24 @@ public class UserService {
 
     private final UserRepository userRepository;
     private final UserMapper userMapper;
+    private final PasswordEncoder passwordEncoder;
 
-    public UserService(UserRepository userRepository, UserMapper userMapper) {
+    public UserService(UserRepository userRepository, UserMapper userMapper, PasswordEncoder passwordEncoder) {
         this.userRepository = userRepository;
         this.userMapper = userMapper;
+        this.passwordEncoder = passwordEncoder;
     }
 
-    public User createUser(UserRequestDto request){
+    public User createUser(UserCreateRequestDto request){
         var savedUserEntity = userRepository.save(
                 new UserEntity(
                         null,
                         request.name(),
+                        request.username(),
+                        passwordEncoder.encode(request.password()),
                         request.age(),
-                        new ArrayList<>()
+                        new ArrayList<>(),
+                        UserRoles.USER
                 )
         );
 

@@ -22,10 +22,6 @@ public record ProductRequestDto(
 
         @PositiveOrZero
         @NotNull
-        Integer stockQuantity,
-
-        @NotNull
-        @PastOrPresent
-        LocalDateTime createdAt
+        Integer stockQuantity
 ) {
 }

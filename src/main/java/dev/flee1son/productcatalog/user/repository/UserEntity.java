@@ -16,20 +16,33 @@ public class UserEntity {
 
     private String name;
 
+    @Column(name = "username", unique = true)
+    private String username;
+
+    @Column(name = "password", nullable = false)
+    private String password;
+
     private Integer age;
 
     @OneToMany(mappedBy = "user")
     @JsonIgnore
     private List<OrderEntity> orders;
 
+    @Column(name = "role")
+    @Enumerated(EnumType.STRING)
+    private UserRoles role;
+
     public UserEntity() {
     }
 
-    public UserEntity(Long id, String name, Integer age, List<OrderEntity> orders) {
+    public UserEntity(Long id, String name, String username, String password, Integer age, List<OrderEntity> orders, UserRoles role) {
         this.id = id;
         this.name = name;
+        this.username = username;
+        this.password = password;
         this.age = age;
         this.orders = orders;
+        this.role = role;
     }
 
     public void setId(Long id) {
@@ -62,5 +75,29 @@ public class UserEntity {
 
     public void setOrders(List<OrderEntity> orders) {
         this.orders = orders;
+    }
+
+    public String getUsername() {
+        return username;
+    }
+
+    public void setUsername(String username) {
+        this.username = username;
+    }
+
+    public String getPassword() {
+        return password;
+    }
+
+    public void setPassword(String password) {
+        this.password = password;
+    }
+
+    public UserRoles getRole() {
+        return role;
+    }
+
+    public void setRole(UserRoles role) {
+        this.role = role;
     }
 }

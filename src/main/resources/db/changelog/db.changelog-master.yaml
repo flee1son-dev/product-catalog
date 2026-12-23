@@ -5,3 +5,6 @@ databaseChangeLog:
   - include:
       file: 002_add_product_archived.sql
       relativeToChangelogFile: true
+  - include:
+      file: 003_add_user_user_authentication_fields.yaml
+      relativeToChangelogFile: true

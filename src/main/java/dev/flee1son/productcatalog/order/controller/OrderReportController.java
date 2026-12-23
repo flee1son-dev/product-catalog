@@ -3,13 +3,11 @@ package dev.flee1son.productcatalog.order.controller;
 import dev.flee1son.productcatalog.mapper.OrderMapper;
 import dev.flee1son.productcatalog.mapper.ProductMapper;
 import dev.flee1son.productcatalog.mapper.UserMapper;
-import dev.flee1son.productcatalog.order.dto.CategoryAmountDto;
-import dev.flee1son.productcatalog.order.dto.MonthlyAvgCheckDto;
 import dev.flee1son.productcatalog.order.dto.OrderDto;
 import dev.flee1son.productcatalog.order.dto.TopProductDto;
 import dev.flee1son.productcatalog.order.service.OrderReportService;
 import dev.flee1son.productcatalog.product.dto.ProductDto;
-import dev.flee1son.productcatalog.user.dto.UserDto;
+import dev.flee1son.productcatalog.user.dto.UserResponseDto;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.http.HttpStatus;
@@ -64,7 +62,7 @@ public class OrderReportController {
     }
 
     @GetMapping("/users")
-    public ResponseEntity<List<UserDto>> getUsersByCategories(
+    public ResponseEntity<List<UserResponseDto>> getUsersByCategories(
             @RequestParam String category
     ){
         log.info("Get report request for users has orders by categories");

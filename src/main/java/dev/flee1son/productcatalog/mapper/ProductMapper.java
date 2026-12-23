@@ -43,7 +43,7 @@ public class ProductMapper {
                 productRequestDto.category(),
                 productRequestDto.price(),
                 productRequestDto.stockQuantity(),
-                productRequestDto.createdAt(),
+                null,
                 null
         );
     }

@@ -11,7 +11,7 @@ import dev.flee1son.productcatalog.order.service.OrderService;
 import dev.flee1son.productcatalog.product.repository.ProductRepository;
 import dev.flee1son.productcatalog.product.service.Product;
 import dev.flee1son.productcatalog.product.service.ProductService;
-import dev.flee1son.productcatalog.user.dto.UserRequestDto;
+import dev.flee1son.productcatalog.user.dto.UserCreateRequestDto;
 import dev.flee1son.productcatalog.user.repository.UserRepository;
 import dev.flee1son.productcatalog.user.service.User;
 import dev.flee1son.productcatalog.user.service.UserService;
@@ -24,7 +24,6 @@ import org.springframework.http.MediaType;
 import org.springframework.test.context.ActiveProfiles;
 
 import java.math.BigDecimal;
-import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.List;
 
@@ -227,7 +226,7 @@ class OrderServiceTesterTest extends AbstractTest {
     }
 
     private User createDummyUser() {
-        return userService.createUser(new UserRequestDto(
+        return userService.createUser(new UserCreateRequestDto(
                 "some-name",
                 32
         ));

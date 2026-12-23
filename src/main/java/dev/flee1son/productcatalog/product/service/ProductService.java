@@ -10,6 +10,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 import java.math.BigDecimal;
 import java.math.MathContext;
+import java.time.LocalDateTime;
 import java.util.List;
 
 @Service
@@ -40,7 +41,7 @@ public class ProductService {
         productToSave.setCategory(productToCreate.category().toLowerCase());
         productToSave.setPrice(productToCreate.price());
         productToSave.setStockQuantity(productToCreate.stockQuantity());
-        productToSave.setCreatedAt( productToCreate.createdAt());
+        productToSave.setCreatedAt(LocalDateTime.now());
 
         var savedEntity = productRepository.save(productToSave);
 

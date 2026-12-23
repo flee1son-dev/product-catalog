@@ -9,6 +9,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 import java.math.BigDecimal;
@@ -27,6 +28,7 @@ public class ProductController {
     }
 
     @PostMapping
+    @PreAuthorize("hasAuthority('ADMIN')")
     public ResponseEntity<ProductDto> createProduct(
             @Valid @RequestBody ProductRequestDto request
     ){
@@ -40,6 +42,7 @@ public class ProductController {
     }
 
     @GetMapping("/{id}")
+    @PreAuthorize("hasAnyAuthority('ADMIN', 'USER')")
     public ResponseEntity<ProductDto> getProductById(
             @PathVariable("id") Long id
     ){
@@ -51,6 +54,7 @@ public class ProductController {
     }
 
     @GetMapping
+    @PreAuthorize("hasAnyAuthority('ADMIN', 'USER')")
     public ResponseEntity<List<ProductDto>> getAllProducts(){
         return ResponseEntity.status(HttpStatus.OK).body(
                 productService.searchAllProduct().stream()
@@ -60,6 +64,7 @@ public class ProductController {
     }
 
     @GetMapping("/category")
+    @PreAuthorize("hasAnyAuthority('ADMIN', 'USER')")
     public ResponseEntity<List<ProductDto>> getProductsByCategory(
             @RequestParam String category
     ){
@@ -73,6 +78,7 @@ public class ProductController {
     }
 
     @PatchMapping("/{id}")
+    @PreAuthorize("hasAuthority('ADMIN')")
     public ResponseEntity<ProductDto> updateProductPrice(
             @PathVariable("id") Long id,
             @RequestBody BigDecimal newPrice
@@ -84,6 +90,7 @@ public class ProductController {
     }
 
     @GetMapping("/category/avg")
+    @PreAuthorize("hasAnyAuthority('ADMIN', 'USER')")
     public ResponseEntity<List<ProductDto>> getProductsByCatalogWhenExpensiveThenAverage(
             @RequestParam String category
     ){
